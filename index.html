@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <h1 class="app-title">Todo</h1>
+        <p class="app-subtitle">오늘 할 일을 정리해 보세요</p>
+      </header>
+
+      <!-- 일간 뷰: 선택된 날짜 표시 및 이동 -->
+      <section class="date-nav" aria-label="날짜 선택">
+        <button type="button" class="btn-icon" id="prevDayBtn" aria-label="이전 날">‹</button>
+        <div class="date-nav__center">
+          <p class="date-nav__label" id="selectedDateLabel"></p>
+          <button type="button" class="btn-text" id="todayBtn">오늘</button>
+        </div>
+        <button type="button" class="btn-icon" id="nextDayBtn" aria-label="다음 날">›</button>
+      </section>
+
+      <!-- 주간 뷰 (도전 미션) -->
+      <section class="week-view" aria-label="주간 보기">
+        <div class="week-view__header">
+          <button type="button" class="btn-icon" id="prevWeekBtn" aria-label="이전 주">‹</button>
+          <span class="week-view__range" id="weekRangeLabel"></span>
+          <button type="button" class="btn-icon" id="nextWeekBtn" aria-label="다음 주">›</button>
+        </div>
+        <ul class="week-view__days" id="weekDaysList"></ul>
+      </section>
+
+      <!-- Todo 생성 -->
+      <form class="todo-form" id="todoForm">
+        <input
+          type="text"
+          id="todoInput"
+          class="todo-form__input"
+          placeholder="할 일을 입력하세요"
+          autocomplete="off"
+          maxlength="200"
+        />
+        <button type="submit" class="btn-primary">추가</button>
+      </form>
+      <p class="message message--error" id="errorMessage" role="alert" hidden></p>
+
+      <!-- 상태 필터 -->
+      <nav class="filter-tabs" aria-label="할 일 필터">
+        <button type="button" class="filter-tab filter-tab--active" data-filter="all">전체</button>
+        <button type="button" class="filter-tab" data-filter="active">진행 중</button>
+        <button type="button" class="filter-tab" data-filter="completed">완료</button>
+      </nav>
+
+      <!-- Todo 목록 -->
+      <ul class="todo-list" id="todoList"></ul>
+      <p class="empty-state" id="emptyState" hidden>이 날짜에 할 일이 없습니다.</p>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
