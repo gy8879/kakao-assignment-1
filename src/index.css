@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+body {
+  @apply min-h-screen bg-[#f8f7fc] text-[#1a1a2e] leading-normal;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
