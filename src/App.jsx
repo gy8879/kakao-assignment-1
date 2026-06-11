@@ -4,19 +4,30 @@ import TodoForm from './components/TodoForm'
 import FilterTabs from './components/FilterTabs'
 import TodoList from './components/TodoList'
 import { addDays, getDateString, getMondayOfWeek, parseDateString } from './utils/date'
-import { generateId, loadTodosFromStorage, saveTodosToStorage } from './utils/storage'
+import {
+  generateId,
+  loadTodosFromStorage,
+  loadWeekStartDateFromStorage,
+  saveTodosToStorage,
+  saveWeekStartDateToStorage,
+} from './utils/storage'
 
 function App() {
   const [todos, setTodos] = useState(() => loadTodosFromStorage())
   const [selectedDate, setSelectedDate] = useState(() => getDateString(new Date()))
   const [currentFilter, setCurrentFilter] = useState('all')
-  const [weekStartDate, setWeekStartDate] = useState(() => getMondayOfWeek(new Date()))
+  const [weekStartDate, setWeekStartDate] = useState(() => loadWeekStartDateFromStorage())
   const [errorMessage, setErrorMessage] = useState('')
 
   // todos가 바뀔 때마다 localStorage에 저장
   useEffect(() => {
     saveTodosToStorage(todos)
   }, [todos])
+
+  // weekStartDate가 바뀔 때마다 localStorage에 저장
+  useEffect(() => {
+    saveWeekStartDateToStorage(weekStartDate)
+  }, [weekStartDate])
 
   const showError = (message) => {
     setErrorMessage(message)

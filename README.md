@@ -9,9 +9,9 @@
 1. 저장소를 클론합니다
 
 ```bash
-git clone https://github.com/gy8879/kakao-assignment-2.git
-cd kakao-assignment-2
-git checkout week-02-권효정
+git clone https://github.com/gy8879/kakao-assignment-1.git
+cd kakao-assignment-1
+git checkout week-04-권효정
 ```
 
 2. 의존성을 설치합니다
